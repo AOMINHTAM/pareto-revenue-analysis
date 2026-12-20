@@ -17,7 +17,7 @@ An e-commerce revenue concentration case study exploring product sales using the
 
 ## 🎯 1. Business Context & Objectives
 
-* **Business Context:** TeddyWorld retails a wide range of plush toys and gift accessories. Management needed to assess portfolio revenue concentration to optimize marketing budget allocation and warehouse stock policies.
+* **Business Context:** TeddyWorld retails a 4-SKU plush toy catalog (Maven Fuzzy Factory teaching dataset). Management needed to assess portfolio revenue concentration to optimize marketing budget allocation and warehouse stock policies.
 * **Core Objectives:**
   * Calculate accurate Net Revenue after refunds (*Net Revenue = Gross Revenue - Refunds*).
   * Determine the cumulative revenue contribution per SKU.
@@ -38,23 +38,25 @@ An e-commerce revenue concentration case study exploring product sales using the
 
 ## 📈 3. Key Findings & Pareto Analysis
 
+![Dual-axis Pareto 80/20 chart of SKU Net Revenue After Refunds across 32,313 orders (4-SKU catalog)](images/pareto_revenue.png)
+
+
 ### Cumulative Revenue Contribution Breakdown
 
 | Rank | Product Name | Units Sold | Net Revenue ($) | Share (%) | Cumulative (%) | Pareto Segment |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| **1** | The Original Mr. Fuzzy | 15,200 | 485,000 | 45.2% | 45.2% | **Top 80% (Core)** |
-| **2** | Forever Bear | 8,400 | 268,800 | 25.1% | 70.3% | **Top 80% (Core)** |
-| **3** | The Birthday Sugar Panda | 3,900 | 124,800 | 11.6% | 81.9% | **Top 80% (Core)** |
-| **4** | The Hudson River Mini bear | 3,100 | 99,200 | 9.3% | 91.2% | **Bottom 20% (Tail)** |
-| **...** | Other Accessories & SKUs | ... | ... | ... | 100.0% | **Bottom 20% (Tail)** |
+| **1** | The Original Mr. Fuzzy | 24,226 | 1,149,220 | 62.0% | 62.0% | **Top 80% (Core)** |
+| **2** | The Forever Love Bear | 5,796 | 339,963 | 18.3% | 80.4% | **Top 80% (Core)** |
+| **3** | The Birthday Sugar Panda | 4,985 | 215,417 | 11.6% | 92.0% | **Bottom 20% (Tail)** |
+| **4** | The Hudson River Mini bear | 5,018 | 148,570 | 8.0% | 100.0% | **Bottom 20% (Tail)** |
 
-> **80/20 Rule Verified:** Just **3 core products** account for **~82% of total net revenue**, validating a heavy concentration in top-performing items.
+> **80/20 Rule Context (4-SKU Catalog):** Across the 32,313-order Maven Fuzzy Factory catalog (`$1,853,171` total net revenue after deducting `$85,339` in refunds from `$1,938,510` gross sales), **2 of 4 SKUs** account for **80.4% of Net Revenue After Refunds** (*note: notebook exploratory cells print gross `price_usd`; this table reconciles Net Revenue = `order_items.price_usd - order_item_refunds.refund_amount_usd`*).
 
 ---
 
 ## 💡 4. Business Insights & Engineering Notes
 
-* **Portfolio Dependency Risk:** The business relies excessively on a single SKU (*The Original Mr. Fuzzy* at >45% revenue). Any supply chain disruption or quality issue with this SKU poses a severe risk to cash flow.
+* **Portfolio Dependency Risk:** The business relies heavily on a single SKU (*The Original Mr. Fuzzy* at **62.0%** of net revenue). Any supply chain disruption or quality issue with this SKU poses a severe risk to cash flow.
 * **Underperforming Long Tail (Inventory Caveat):** Tail SKUs contribute a small share of net revenue and gross margin (`price_usd - cogs_usd`); because the dataset contains no warehouse-holding or storage-cost data, these items are flagged for assortment/margin review rather than assumed storage waste.
 * **Technical Considerations:**
   * Refund records must be subtracted prior to grouping to prevent gross revenue inflation.
@@ -64,9 +66,9 @@ An e-commerce revenue concentration case study exploring product sales using the
 
 ## 🚀 5. Proposed Inventory & Ad-Spend Experiments
 
-1. **Prioritized Safety Stocks:** Implement tighter safety-stock buffers and supplier lead-time monitoring for the Top 3 SKUs (~82% net revenue share) to reduce stockout exposure.
+1. **Prioritized Safety Stocks:** Implement tighter safety-stock buffers and supplier lead-time monitoring for the Top 2 core SKUs (**80.4%** net revenue share) to reduce stockout exposure.
 2. **Tail-SKU Bundling:** Test pairing low-velocity accessories with high-traffic plush items to accelerate tail SKU turnover without margin-eroding clearance cuts.
-3. **Hypothesis — Paid Ad Weighting (70–80%):** Test allocating 70–80% of paid acquisition spend toward Top 3 revenue drivers while monitoring marginal **Incremental ROAS** and **Inventory Turnover** so tail-SKU discovery is not starved.
+3. **Hypothesis — Paid Ad Weighting (70–80%):** Test allocating 70–80% of paid acquisition spend toward Top 2 core revenue drivers while monitoring marginal **Incremental ROAS** and **Inventory Turnover** so tail-SKU discovery is not starved.
 
 ---
 
