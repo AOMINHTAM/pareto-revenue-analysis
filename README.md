@@ -50,7 +50,7 @@ An e-commerce revenue concentration case study exploring product sales using the
 | **3** | The Birthday Sugar Panda | 4,985 | 215,417 | 11.6% | 92.0% | **Bottom 20% (Tail)** |
 | **4** | The Hudson River Mini bear | 5,018 | 148,570 | 8.0% | 100.0% | **Bottom 20% (Tail)** |
 
-> **80/20 Rule Context (4-SKU Catalog):** Across the 32,313-order Maven Fuzzy Factory catalog (`$1,853,171` total net revenue after deducting `$85,339` in refunds from `$1,938,510` gross sales), **2 of 4 SKUs** account for **80.4% of Net Revenue After Refunds** (*note: notebook exploratory cells print gross `price_usd`; this table reconciles Net Revenue = `order_items.price_usd - order_item_refunds.refund_amount_usd`*).
+> **80/20 Rule Context (4-SKU Catalog):** Across the 32,313-order Maven Fuzzy Factory catalog (`$1,853,171` total net revenue after deducting `$85,339` in refunds from `$1,938,510` gross sales), **2 of 4 SKUs** account for **80.4% of Net Revenue After Refunds** (*note: notebook exploratory cells print gross `price_usd`; this table reconciles Net Revenue = `order_items.price_usd - order_item_refunds.refund_amount_usd`. Individual SKU net revenue values are rounded to the nearest dollar, so the four displayed rows sum to `$1,853,170` vs. the exact `$1,853,171` total.*).
 
 ---
 
